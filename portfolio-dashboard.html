@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dillan — Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#0A0A0A;
+    --paper:#F2EFE6;
+    --blue:#2B4CFF;
+    --pink:#FF3E8E;
+    --yellow:#FFD400;
+    --green:#1AA35A;
+    --border:4px;
+    --shadow-offset:8px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    background-image:
+      radial-gradient(var(--ink) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -14px -14px;
+  }
+
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  /* Header */
+  header{
+    border-bottom:var(--border) solid var(--ink);
+    background:var(--paper);
+    position:sticky; top:0; z-index:10;
+  }
+  .header-inner{
+    max-width:1100px; margin:0 auto; padding:20px 24px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+  }
+  .logo{
+    font-family:'Archivo Black', sans-serif;
+    font-size:22px;
+    letter-spacing:-0.5px;
+  }
+  nav{display:flex; gap:0;}
+  nav a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    padding:8px 14px;
+    border:var(--border) solid var(--ink);
+    margin-left:-4px;
+    background:var(--paper);
+    transition:transform .1s ease;
+  }
+  nav a:hover{ background:var(--yellow); transform:translate(-2px,-2px); }
+
+  /* Hero */
+  .hero{
+    padding:64px 0 48px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(40px, 7vw, 76px);
+    line-height:0.95;
+    letter-spacing:-1px;
+  }
+  .hero h1 span{
+    background:var(--yellow);
+    padding:0 8px;
+    display:inline-block;
+    border:var(--border) solid var(--ink);
+    box-shadow:6px 6px 0 var(--ink);
+    transform:rotate(-1deg);
+    margin-top:8px;
+  }
+  .hero p.role{
+    font-family:'Space Mono', monospace;
+    font-size:18px;
+    margin-top:20px;
+    color:var(--ink);
+  }
+  .hero p.bio{
+    margin-top:16px;
+    font-size:16px;
+    max-width:60ch;
+    color:#333;
+  }
+  .hero-cta{
+    margin-top:28px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    font-weight:700;
+    font-size:15px;
+    padding:14px 22px;
+    border:var(--border) solid var(--ink);
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--paper);
+    box-shadow:6px 6px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{ transform:translate(3px,3px); box-shadow:3px 3px 0 var(--ink); }
+  .btn.primary{ background:var(--blue); color:#fff; }
+  .btn.pink{ background:var(--pink); color:#fff; }
+
+  .hero-block{
+    border:var(--border) solid var(--ink);
+    background:var(--green);
+    aspect-ratio:1/1;
+    box-shadow:10px 10px 0 var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(2deg);
+    color:#fff;
+    font-family:'Space Mono', monospace;
+    text-align:center;
+    padding:20px;
+    overflow:hidden;
+  }
+  .hero-block img{ width:100%; height:100%; object-fit:cover; }
+
+  /* Section shell */
+  section, #archive{ scroll-margin-top:110px; }
+  section{ padding:56px 0; border-top:var(--border) solid var(--ink); }
+  .section-tag{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    background:var(--ink);
+    color:var(--paper);
+    display:inline-block;
+    padding:4px 10px;
+    margin-bottom:16px;
+  }
+  h2{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(28px, 4vw, 42px);
+    letter-spacing:-0.5px;
+    margin-bottom:28px;
+  }
+
+  /* Projects grid */
+  .projects{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .card{
+    border:var(--border) solid var(--ink);
+    background:#fff;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:0;
+    transition:transform .12s ease, box-shadow .12s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .card:hover{ transform:translate(-4px,-4px); box-shadow:12px 12px 0 var(--ink); }
+  .card-img{
+    height:160px;
+    border-bottom:var(--border) solid var(--ink);
+    background:repeating-linear-gradient(45deg, #ddd, #ddd 10px, #eee 10px, #eee 20px);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:#666;
+    text-align:center;
+    padding:0;
+  }
+  .card-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card-body{ padding:18px; flex:1; display:flex; flex-direction:column;}
+  .card-body h3{ font-size:18px; margin-bottom:8px; }
+  .card-body p{ font-size:14px; color:#444; flex:1; }
+  .card-tag{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:#fff;
+    background:var(--blue);
+    display:inline-block;
+    padding:2px 8px;
+    margin-top:12px;
+    align-self:flex-start;
+  }
+
+  /* Video */
+  .video-frame{
+    border:var(--border) solid var(--ink);
+    box-shadow:10px 10px 0 var(--ink);
+    aspect-ratio:16/9;
+    background:#000;
+    max-width:800px;
+  }
+  .video-frame iframe{ width:100%; height:100%; display:block; border:none; }
+  .video-note{
+    font-family:'Space Mono', monospace;
+    font-size:15px;
+    color:#000000;
+    margin-top:14px;
+  }
+
+  /* PDF + Drive combo */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .split-card{
+    border:var(--border) solid var(--ink);
+    background:#fff;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:28px;
+  }
+  .split-card.pink-bg{ background:var(--pink); color:#fff; }
+  .split-card.blue-bg{ background:var(--blue); color:#fff; }
+  .split-card h3{ font-family:'Archivo Black', sans-serif; font-size:24px; margin-bottom:10px; }
+  .split-card p{ font-size:14px; margin-bottom:20px; }
+  .split-card .btn{ background:#fff; color:var(--ink); }
+
+  /* Footer */
+  footer{
+    border-top:var(--border) solid var(--ink);
+    padding:40px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+  }
+  footer a{ color:var(--ink); }
+
+  .back-to-top{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:var(--border) solid var(--ink);
+    background:var(--yellow);
+    color:var(--ink);
+    box-shadow:5px 5px 0 var(--ink);
+    font-family:'Archivo Black', sans-serif;
+    font-size:22px;
+    line-height:1;
+    text-decoration:none;
+    z-index:20;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .back-to-top:hover{
+    transform:translate(3px,3px);
+    box-shadow:2px 2px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">DILLAN.</div>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#video">Video</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#archive">Archive</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>DILLAN<br><span>BUILDS THINGS.</span></h1>
+      <p class="role">Computer Engineer — Networks · UI/UX · Embedded Systems / IoT</p>
+      <p class="bio">I’m a Computer Engineering graduate from the University of Ghana with a passion for building practical solutions at the intersection of software, design, networking, and AI. From developing web applications and IoT systems to creating digital experiences and exploring AI-driven technologies, I enjoy turning ideas into functional, meaningful products. I’m continually learning, experimenting, and looking for opportunities to build, collaborate, and make technology work for people.</p>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn primary">View Portfolio</a>
+        <a href="#archive" class="btn pink">Full Archive</a>
+      </div>
+    </div>
+    <div class="hero-block"><img src="Portrait.jpg" alt="Dillan portrait"></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <span class="section-tag">01 / SELECTED WORK</span>
+    <h2>Featured Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <div class="card-img"><img src="Screenshot%20%28241%29.png" alt="Health monitoring dashboard project screenshot"></div>
+        <div class="card-body">
+          <h3>IoT Final Year Project</h3>
+          <p>Final year project involving the development of an IoT-based health monitoring system to track patient health status.</p>
+          <span class="card-tag">Embedded / IoT</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="Beadiful designs.jpg" alt="Beadiful designs project"></div>
+        <div class="card-body">
+          <h3>Company Product Manual</h3>
+          <p>Product design for Beadiful designs showing their logo usage on packaging.</p>
+          <span class="card-tag">Documentation</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="Screenshot%20%28255%29.png" alt="Interactive map project screenshot"></div>
+        <div class="card-body">
+          <h3>UI of Tower Dashboard</h3>
+          <p>Tower Dashboard showing Ghanaian Cell Tower information and status and location on map.</p>
+          <span class="card-tag">UI/UX Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <span class="section-tag">02 / DEMO REEL</span>
+    <h2>Watch It In Action</h2>
+    <div class="video-frame">
+      <iframe src="https://www.instagram.com/reel/DO3bQUaCL8n/embed/" title="Instagram project demo" allowfullscreen></iframe>
+    </div>
+    <p class="video-note">This Instagram reel showcases my best motion design project. Click on the link to view the full instagram page.</p>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <span class="section-tag">03 / DOCUMENTS</span>
+    <h2>Portfolio &amp; Full Archive</h2>
+    <div class="split">
+      <div class="split-card pink-bg">
+        <h3>PDF Portfolio</h3>
+        <p>Dillcraft Designed this PDF portfolio. Shows all my Graphic design image works.</p>
+        <a href="https://drive.google.com/file/d/1WoNmAJCwjf3mELY172WAoROvErl-Xz7x/view?usp=drive_link" class="btn">Download / View PDF</a>
+      </div>
+      <div class="split-card blue-bg" id="archive">
+        <h3>Google Drive Archive</h3>
+        <p>Full collection of finished graphic design images, 3d product reviews and Video edits.</p>
+        <a href="https://drive.google.com/drive/folders/1MqoiJVNdh5aLY5H3eZI_NEQyNeRJ5vrf?usp=drive_link" class="btn">See More of My Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; width:100%;">
+    <div>© 2026 DILLAN — dillanhammond7@gmail.com</div>
+    <div><a href="https://www.linkedin.com/in/dillan-ekow-hamah-hammond-35839a268/" target="_blank">LinkedIn</a> · <a href="https://github.com/Dillan04/" target="_blank">GitHub</a></div>
+  </div>
+</footer>
+
+<a href="#top" class="back-to-top">↑</a>
+
+</body>
+</html>
